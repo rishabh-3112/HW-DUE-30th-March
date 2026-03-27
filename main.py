@@ -1,19 +1,21 @@
-import os
+def calculate_due_amount():
+    try:
+    
+        bill_amount = float(input("Enter the total bill amount: "))
 
-def shutdown(confirm=False):
-    """
-    Defines a function to shut down the computer.
-    Requires confirmation to prevent accidental shutdown.
-    """
-    if confirm:
-        print("Shutting down the system...")
+        paid_amount = float(input("Enter the amount paid by the customer: "))
+       
+        due_amount = bill_amount - paid_amount
         
-        if os.name == 'nt':
-            os.system("shutdown /s /t 1")
-        
+        if due_amount > 0:
+            print(f"\nThe customer still owes: ${due_amount:.2f}")
+        elif due_amount < 0:
+            print(f"\nThe customer is overpaid. Change due: ${abs(due_amount):.2f}")
         else:
-            os.system("shutdown -h now")
-    else:
-        print("Shutdown cancelled. Please confirm to proceed.")
+            print("\nThe bill is paid in full. Balance: $0.00")
+            
+    except ValueError:
+        print("Invalid input! Please enter numerical values for the amounts.")
 
-shutdown(confirm=True)
+if __name__ == "__main__":
+    calculate_due_amount()
